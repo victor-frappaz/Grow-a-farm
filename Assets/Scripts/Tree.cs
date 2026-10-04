@@ -1,16 +1,39 @@
 using UnityEngine;
 
-public class Tree : MonoBehaviour
+public class Tree : MonoBehaviour, IInteractable
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+
+    [SerializeField] private Material selectedMaterial;
+    [SerializeField] private Material leefMaterial;
+    [SerializeField] private Material trunkMaterial;
+
+    private MeshRenderer[] childrenMeshRenderers;
+
+
+    private void Start()
     {
-        
+        childrenMeshRenderers = GetComponentsInChildren<MeshRenderer>();
+        HideSelectedMaterial();
     }
 
-    // Update is called once per frame
-    void Update()
+    public void ShowSelectedMaterial()
     {
+        foreach(MeshRenderer childMeshRenderer in childrenMeshRenderers)
+        {
+            childMeshRenderer.material = selectedMaterial;
+        }
+        
+    }
+    
+    public void HideSelectedMaterial()
+    {
+        Debug.Log("Hidding...");
+        for(int i = 0; i < childrenMeshRenderers[0].materials.Length; i++)
+        {
+            childrenMeshRenderers[0].materials[i] = trunkMaterial;
+            childrenMeshRenderers[1].materials[i] = leefMaterial;
+        }
+         
         
     }
 }

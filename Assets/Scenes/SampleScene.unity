@@ -1307,9 +1307,21 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1107652024869049144, guid: c4fa3c632ef2d884391a53f154022ae8, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 1637270381288356459, guid: c4fa3c632ef2d884391a53f154022ae8, type: 3}
       propertyPath: m_Name
       value: Tree
+      objectReference: {fileID: 0}
+    - target: {fileID: 3335194873147485177, guid: c4fa3c632ef2d884391a53f154022ae8, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 1ea2568f4f8a564418c33bc1f8bf658a, type: 2}
+    - target: {fileID: 3436851158405733711, guid: c4fa3c632ef2d884391a53f154022ae8, type: 3}
+      propertyPath: m_Enabled
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4974329032688377388, guid: c4fa3c632ef2d884391a53f154022ae8, type: 3}
       propertyPath: m_LocalPosition.x
