@@ -1,39 +1,40 @@
+using System;
 using UnityEngine;
 
 public class Tree : MonoBehaviour, IInteractable
 {
 
-    [SerializeField] private Material selectedMaterial;
-    [SerializeField] private Material leefMaterial;
-    [SerializeField] private Material trunkMaterial;
-
-    private MeshRenderer[] childrenMeshRenderers;
+    [SerializeField] private GameObject treeSelectedVisual;
 
 
     private void Start()
     {
-        childrenMeshRenderers = GetComponentsInChildren<MeshRenderer>();
-        HideSelectedMaterial();
+        HideInteractable();
+
+        PlayerInteract.Instance.OnSelectedGameObjectChanged += PlayerInteract_OnSelectedObjectChanged;
     }
 
-    public void ShowSelectedMaterial()
+    public void ShowInteractable()
     {
-        foreach(MeshRenderer childMeshRenderer in childrenMeshRenderers)
-        {
-            childMeshRenderer.material = selectedMaterial;
-        }
-        
+        treeSelectedVisual.SetActive(true);
     }
-    
-    public void HideSelectedMaterial()
+
+    public void HideInteractable()
     {
-        Debug.Log("Hidding...");
-        for(int i = 0; i < childrenMeshRenderers[0].materials.Length; i++)
-        {
-            childrenMeshRenderers[0].materials[i] = trunkMaterial;
-            childrenMeshRenderers[1].materials[i] = leefMaterial;
-        }
-         
-        
+        treeSelectedVisual.SetActive(false);
     }
+
+    private void PlayerInteract_OnSelectedObjectChanged(object sender, PlayerInteract.OnSelectedGameObjectChangedEventArgs e)
+    {
+        if(e.selectedGameObject == gameObject)
+        {
+            ShowInteractable();
+        }
+        else
+        {
+            HideInteractable();
+        }
+    }
+
+
 }

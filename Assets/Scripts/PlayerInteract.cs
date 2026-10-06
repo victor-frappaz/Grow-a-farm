@@ -1,42 +1,61 @@
-using Unity.VisualScripting.Antlr3.Runtime.Tree;
+using System;
 using UnityEngine;
 
 public class PlayerInteract : MonoBehaviour
 {
-    private Tree tree;
-    private bool isTreeShowed = false;
-    
+    public static PlayerInteract Instance { get; private set; }
+
+    public EventHandler<OnSelectedGameObjectChangedEventArgs> OnSelectedGameObjectChanged;
+    public class OnSelectedGameObjectChangedEventArgs : EventArgs
+    {
+        public GameObject selectedGameObject;
+    }
+
+    private GameObject selectedGameObject;
+
+    private void Awake()
+    {
+        Instance = this;
+    }
+
     private void Update()
     {
-        /*
-        float footDetectionRadius = .6f;
-        float maxDistance = 3f;
-        if (Physics.SphereCast(transform.position, footDetectionRadius, transform.forward, out RaycastHit sphereCastHit, maxDistance))
-        {
-            Debug.Log("Hitting obstacle");
-        }*/
+        HandleInteractions();
+    }
 
-        if(Physics.Raycast(Camera.main.ScreenPointToRay(Input.mousePosition), out RaycastHit raycastHit))
+    private void HandleInteractions()
+    {
+        if (Physics.Raycast(Camera.main.ScreenPointToRay(Input.mousePosition), out RaycastHit raycastHit))
         {
-            if(raycastHit.transform.gameObject.TryGetComponent(out IInteractable interactable))
+            GameObject hitGameObject = raycastHit.transform.gameObject;
+
+            if (hitGameObject.TryGetComponent(out IInteractable interactable))
             {
-                if(interactable is Tree)
+                if (hitGameObject != selectedGameObject)
                 {
-                    if (!isTreeShowed)
+                    if (interactable is Tree)
                     {
-                        tree = interactable as Tree;
-                        tree.ShowSelectedMaterial();
-                        isTreeShowed = true;
+                        ChangeSelectedGameObject(hitGameObject);
                     }
                 }
             }
-            else if (isTreeShowed)
+            else
             {
-                Debug.Log("Should hide soon...");
-                tree.HideSelectedMaterial();
-                isTreeShowed = false;
+                ChangeSelectedGameObject(null);
             }
         }
-        
+        else
+        {
+            ChangeSelectedGameObject(null);
+        }
+    }
+
+    private void ChangeSelectedGameObject(GameObject gameObject)
+    {
+        selectedGameObject = gameObject;
+        OnSelectedGameObjectChanged?.Invoke(this, new OnSelectedGameObjectChangedEventArgs
+        {
+            selectedGameObject = selectedGameObject
+        });
     }
 }
