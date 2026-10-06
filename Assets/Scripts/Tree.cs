@@ -24,6 +24,23 @@ public class Tree : MonoBehaviour, IInteractable
         treeSelectedVisual.SetActive(false);
     }
 
+    public void Interact()
+    {
+        DestroyInstance();
+    }
+
+
+    private void DestroyInstance()
+    {
+        if (PlayerInteract.Instance != null)
+        {
+            PlayerInteract.Instance.OnSelectedGameObjectChanged -= PlayerInteract_OnSelectedObjectChanged;
+        }
+        Destroy(gameObject);
+    }
+
+
+
     private void PlayerInteract_OnSelectedObjectChanged(object sender, PlayerInteract.OnSelectedGameObjectChangedEventArgs e)
     {
         if(e.selectedGameObject == gameObject)

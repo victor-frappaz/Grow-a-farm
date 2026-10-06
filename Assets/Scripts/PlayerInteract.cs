@@ -1,4 +1,5 @@
 using System;
+using System.Runtime.CompilerServices;
 using UnityEngine;
 
 public class PlayerInteract : MonoBehaviour
@@ -20,23 +21,21 @@ public class PlayerInteract : MonoBehaviour
 
     private void Update()
     {
-        HandleInteractions();
+        HandleSelection();
+        HandleInteraction();
     }
 
-    private void HandleInteractions()
+    private void HandleSelection()
     {
         if (Physics.Raycast(Camera.main.ScreenPointToRay(Input.mousePosition), out RaycastHit raycastHit))
         {
-            GameObject hitGameObject = raycastHit.transform.gameObject;
-
-            if (hitGameObject.TryGetComponent(out IInteractable interactable))
+            if (raycastHit.transform.gameObject.TryGetComponent(out IInteractable interactable))
             {
+                GameObject hitGameObject = raycastHit.transform.gameObject;
                 if (hitGameObject != selectedGameObject)
                 {
-                    if (interactable is Tree)
-                    {
-                        ChangeSelectedGameObject(hitGameObject);
-                    }
+                    ChangeSelectedGameObject(hitGameObject);
+                    return;
                 }
             }
             else
@@ -47,6 +46,20 @@ public class PlayerInteract : MonoBehaviour
         else
         {
             ChangeSelectedGameObject(null);
+        }
+    }
+    
+    private void HandleInteraction()
+    {
+        float sphereCastRadius = .7f;
+        float distance = .2f;
+        if (Physics.SphereCast(transform.position, sphereCastRadius, transform.forward, out RaycastHit sphereCastHit, distance))
+        {
+            if (sphereCastHit.transform.gameObject.TryGetComponent(out IInteractable interactable))
+            {
+                ChangeSelectedGameObject(null);
+                interactable.Interact();
+            }
         }
     }
 
