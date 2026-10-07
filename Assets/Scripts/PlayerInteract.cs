@@ -12,7 +12,8 @@ public class PlayerInteract : MonoBehaviour
     }
 
     private GameObject selectedGameObject;
-    private GameObject clickedGameObject;
+    private GameObject targetGameObject;
+
 
     private void Awake()
     {
@@ -33,7 +34,7 @@ public class PlayerInteract : MonoBehaviour
             {
                 if (Input.GetKeyDown(KeyCode.Mouse0))
                 {
-                    ChangeClickedGameObject(selectedGameObject);
+                    ChangeTargetGameObject(selectedGameObject);
                 }
 
                 GameObject hitGameObject = raycastHit.transform.gameObject;
@@ -47,7 +48,7 @@ public class PlayerInteract : MonoBehaviour
                 ChangeSelectedGameObject(null);
                 if (Input.GetKeyDown(KeyCode.Mouse0))
                 {
-                    ChangeClickedGameObject(null);
+                    ChangeTargetGameObject(null);
                 }
             }
         }
@@ -59,21 +60,32 @@ public class PlayerInteract : MonoBehaviour
     
     private void HandleInteraction()
     {
-        if(clickedGameObject == null)
+        if (targetGameObject == null)
         {
             return;
         }
-        float sphereCastRadius = .7f;
-        float distance = .2f;
-        if (Physics.SphereCast(transform.position, sphereCastRadius, transform.forward, out RaycastHit sphereCastHit, distance))
+        
+
+        float detectionRadius = 1f;
+        Collider[] colliders = Physics.OverlapSphere(transform.position, detectionRadius);
+
+        foreach(Collider collider in colliders)
         {
-            if (sphereCastHit.transform.gameObject.TryGetComponent(out IInteractable interactable))
+            Vector3 directionToObject = (collider.transform.position - transform.position).normalized;
+
+            float dot = Vector3.Dot(transform.forward, directionToObject);
+
+            if (dot > 0.5f)
             {
-                if(sphereCastHit.transform.gameObject == clickedGameObject)
+                if (collider.gameObject.TryGetComponent(out IInteractable interactable))
                 {
-                    ChangeSelectedGameObject(null);
-                    ChangeClickedGameObject(null);
-                    interactable.Interact();
+                    if (collider.gameObject == targetGameObject)
+                    {
+                        ChangeSelectedGameObject(null);
+                        ChangeTargetGameObject(null);
+                        interactable.Interact();
+                        break;
+                    }
                 }
             }
         }
@@ -88,8 +100,9 @@ public class PlayerInteract : MonoBehaviour
         });
     }
 
-    private void ChangeClickedGameObject(GameObject gameObject)
+    private void ChangeTargetGameObject(GameObject gameObject)
     {
-        clickedGameObject = gameObject;
+        targetGameObject = gameObject;
     }
+
 }
