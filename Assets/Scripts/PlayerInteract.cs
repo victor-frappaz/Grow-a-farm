@@ -1,5 +1,4 @@
 using System;
-using System.Runtime.CompilerServices;
 using UnityEngine;
 
 public class PlayerInteract : MonoBehaviour
@@ -13,6 +12,7 @@ public class PlayerInteract : MonoBehaviour
     }
 
     private GameObject selectedGameObject;
+    private GameObject clickedGameObject;
 
     private void Awake()
     {
@@ -31,34 +31,50 @@ public class PlayerInteract : MonoBehaviour
         {
             if (raycastHit.transform.gameObject.TryGetComponent(out IInteractable interactable))
             {
+                if (Input.GetKeyDown(KeyCode.Mouse0))
+                {
+                    ChangeClickedGameObject(selectedGameObject);
+                }
+
                 GameObject hitGameObject = raycastHit.transform.gameObject;
                 if (hitGameObject != selectedGameObject)
                 {
                     ChangeSelectedGameObject(hitGameObject);
-                    return;
                 }
             }
             else
             {
                 ChangeSelectedGameObject(null);
+                if (Input.GetKeyDown(KeyCode.Mouse0))
+                {
+                    ChangeClickedGameObject(null);
+                }
             }
         }
         else
         {
             ChangeSelectedGameObject(null);
-        }
+        }        
     }
     
     private void HandleInteraction()
     {
+        if(clickedGameObject == null)
+        {
+            return;
+        }
         float sphereCastRadius = .7f;
         float distance = .2f;
         if (Physics.SphereCast(transform.position, sphereCastRadius, transform.forward, out RaycastHit sphereCastHit, distance))
         {
             if (sphereCastHit.transform.gameObject.TryGetComponent(out IInteractable interactable))
             {
-                ChangeSelectedGameObject(null);
-                interactable.Interact();
+                if(sphereCastHit.transform.gameObject == clickedGameObject)
+                {
+                    ChangeSelectedGameObject(null);
+                    ChangeClickedGameObject(null);
+                    interactable.Interact();
+                }
             }
         }
     }
@@ -70,5 +86,10 @@ public class PlayerInteract : MonoBehaviour
         {
             selectedGameObject = selectedGameObject
         });
+    }
+
+    private void ChangeClickedGameObject(GameObject gameObject)
+    {
+        clickedGameObject = gameObject;
     }
 }
