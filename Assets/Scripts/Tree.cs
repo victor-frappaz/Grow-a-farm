@@ -9,17 +9,17 @@ public class Tree : MonoBehaviour, IInteractable
 
     private void Start()
     {
-        HideInteractable();
+        HideSelected();
 
         PlayerInteract.Instance.OnSelectedGameObjectChanged += PlayerInteract_OnSelectedObjectChanged;
     }
 
-    public void ShowInteractable()
+    public void ShowSelected()
     {
         treeSelectedVisual.SetActive(true);
     }
 
-    public void HideInteractable()
+    public void HideSelected()
     {
         treeSelectedVisual.SetActive(false);
     }
@@ -39,17 +39,15 @@ public class Tree : MonoBehaviour, IInteractable
         Destroy(gameObject);
     }
 
-
-
     private void PlayerInteract_OnSelectedObjectChanged(object sender, PlayerInteract.OnSelectedGameObjectChangedEventArgs e)
     {
         if(e.selectedGameObject == gameObject)
         {
-            ShowInteractable();
+            ShowSelected();
         }
         else
         {
-            HideInteractable();
+            HideSelected();
         }
     }
 

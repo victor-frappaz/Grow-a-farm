@@ -73,19 +73,20 @@ public class PlayerInteract : MonoBehaviour
         {
             Vector3 directionToObject = (collider.transform.position - transform.position).normalized;
 
-            float dot = Vector3.Dot(transform.forward, directionToObject);
+            //float dot = Vector3.Dot(transform.forward, directionToObject);
 
-            if (dot > 0.5f)
+            /*if (dot > 0.5f)
             {
-                if (collider.gameObject.TryGetComponent(out IInteractable interactable))
+                
+            }*/
+            if (collider.transform.gameObject.TryGetComponent(out IInteractable interactable))
+            {
+                if (collider.gameObject == targetGameObject)
                 {
-                    if (collider.gameObject == targetGameObject)
-                    {
-                        ChangeSelectedGameObject(null);
-                        ChangeTargetGameObject(null);
-                        interactable.Interact();
-                        break;
-                    }
+                    ChangeSelectedGameObject(null);
+                    ChangeTargetGameObject(null);
+                    interactable.Interact();
+                    break;
                 }
             }
         }

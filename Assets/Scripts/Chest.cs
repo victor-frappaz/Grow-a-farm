@@ -6,17 +6,17 @@ public class Chest : MonoBehaviour, IInteractable
 
     private void Start()
     {
-        HideInteractable();
+        HideSelected();
 
         PlayerInteract.Instance.OnSelectedGameObjectChanged += PlayerInteract_OnSelectedObjectChanged;
     }
 
-    public void ShowInteractable()
+    public void ShowSelected()
     {
         chestSelectedVisual.SetActive(true);
     }
 
-    public void HideInteractable()
+    public void HideSelected()
     {
         chestSelectedVisual.SetActive(false);
     }
@@ -31,11 +31,11 @@ public class Chest : MonoBehaviour, IInteractable
     {
         if (e.selectedGameObject == gameObject)
         {
-            ShowInteractable();
+            ShowSelected();
         }
         else
         {
-            HideInteractable();
+            HideSelected();
         }
     }
 }
