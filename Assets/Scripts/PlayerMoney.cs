@@ -18,12 +18,12 @@ public class PlayerMoney : MonoBehaviour
     }
     private void Start()
     {
-        PlayerInteract.Instance.OnSelectedGameObjectChanged += PlayerInteract_OnSelectedGameObjectChanged;
+        PlayerInteract.Instance.OnInteract += PlayerInteract_OnInteract;
     }
 
-    private void PlayerInteract_OnSelectedGameObjectChanged(object sender, EventArgs e)
+    private void PlayerInteract_OnInteract(object sender, EventArgs e)
     {
-        moneyAmount++;
+        moneyAmount+=97;
         OnMoneyAmountChanged?.Invoke(this, new OnMoneyAmountChangedEventArgs
         {
             moneyAmount = moneyAmount

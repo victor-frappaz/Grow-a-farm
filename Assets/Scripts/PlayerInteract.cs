@@ -5,6 +5,7 @@ public class PlayerInteract : MonoBehaviour
 {
     public static PlayerInteract Instance { get; private set; }
 
+    public EventHandler OnInteract;
     public EventHandler<OnSelectedGameObjectChangedEventArgs> OnSelectedGameObjectChanged;
     public class OnSelectedGameObjectChangedEventArgs : EventArgs
     {
@@ -79,6 +80,7 @@ public class PlayerInteract : MonoBehaviour
                     ChangeSelectedGameObject(null);
                     ChangeTargetGameObject(null);
                     interactable.Interact();
+                    OnInteract?.Invoke(this, EventArgs.Empty);
                     break;
                 }
             }
