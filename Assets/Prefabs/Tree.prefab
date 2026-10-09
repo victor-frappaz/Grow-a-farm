@@ -125,6 +125,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   treeSelectedVisual: {fileID: 5725160792329176498}
+  healthBarVisual: {fileID: 4438187688161329047}
 --- !u!65 &6507491099563088838
 BoxCollider:
   m_ObjectHideFlags: 0
