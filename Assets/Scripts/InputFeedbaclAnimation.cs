@@ -24,7 +24,7 @@ public class InputFeedbaclAnimation : MonoBehaviour
             transform.position = raycastHit.point;
         }
 
-        if (Input.GetKeyDown(KeyCode.Mouse0))
+        if (Input.GetKeyUp(KeyCode.Mouse0))
         {
             scale = .3f;
             spriteRenderer.sprite = sprite;

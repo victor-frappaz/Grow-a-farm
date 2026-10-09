@@ -32,7 +32,7 @@ public class PlayerInteract : MonoBehaviour
         {
             if (raycastHit.transform.gameObject.TryGetComponent(out IInteractable interactable))
             {
-                if (Input.GetKeyDown(KeyCode.Mouse0))
+                if (Input.GetKeyUp(KeyCode.Mouse0))
                 {
                     ChangeTargetGameObject(selectedGameObject);
                 }
@@ -46,7 +46,7 @@ public class PlayerInteract : MonoBehaviour
             else
             {
                 ChangeSelectedGameObject(null);
-                if (Input.GetKeyDown(KeyCode.Mouse0))
+                if (Input.GetKeyUp(KeyCode.Mouse0))
                 {
                     ChangeTargetGameObject(null);
                 }
@@ -72,13 +72,6 @@ public class PlayerInteract : MonoBehaviour
         foreach(Collider collider in colliders)
         {
             Vector3 directionToObject = (collider.transform.position - transform.position).normalized;
-
-            //float dot = Vector3.Dot(transform.forward, directionToObject);
-
-            /*if (dot > 0.5f)
-            {
-                
-            }*/
             if (collider.transform.gameObject.TryGetComponent(out IInteractable interactable))
             {
                 if (collider.gameObject == targetGameObject)

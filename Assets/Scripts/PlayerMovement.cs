@@ -11,7 +11,7 @@ public class PlayerMovement : MonoBehaviour
     }
     private void Update()
     {
-        if (Input.GetKeyDown(KeyCode.Mouse0))
+        if (Input.GetKey(KeyCode.Mouse0))
         { 
             Ray cameraToMouseRay = Camera.main.ScreenPointToRay(Input.mousePosition);
 
