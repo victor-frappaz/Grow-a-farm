@@ -5,6 +5,8 @@ using UnityEngine.UI;
 public class Tree : MonoBehaviour, IInteractable
 {
 
+    //public static EventHandler OnAnyTreeCut;
+
     [SerializeField] private GameObject treeSelectedVisual;
     [SerializeField] private Image healthBarVisual;
 
@@ -38,7 +40,9 @@ public class Tree : MonoBehaviour, IInteractable
     {
         currentHealth -= damage;
         UpdateHealthBarVisual();
-        
+
+        PlayerRessources.Instance.AddLogsAmount(1);
+
         if (currentHealth <= 0)
         {
             DestroyInstance();
@@ -49,11 +53,15 @@ public class Tree : MonoBehaviour, IInteractable
 
     private void DestroyInstance()
     {
+        //OnAnyTreeCut?.Invoke(this, EventArgs.Empty);
+
         if (PlayerInteract.Instance != null)
         {
             PlayerInteract.Instance.OnSelectedGameObjectChanged -= PlayerInteract_OnSelectedObjectChanged;
         }
+        
         Destroy(gameObject);
+        
     }
 
     private void UpdateHealthBarVisual()
