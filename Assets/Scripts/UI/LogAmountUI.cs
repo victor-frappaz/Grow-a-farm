@@ -21,6 +21,4 @@ public class LogAmountUI : MonoBehaviour
         logAmountText.text = e.logAmount.ToString();
     }
 
-
-
 }
