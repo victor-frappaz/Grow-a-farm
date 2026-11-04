@@ -11,6 +11,8 @@ public class InputFeedbaclAnimation : MonoBehaviour
     private SpriteRenderer spriteRenderer;
     private float scale = 2f;
 
+    private bool isAnimationPlaying = false;
+
     private void Awake()
     {
         shaderGraphMaterial = GetComponent<SpriteRenderer>().material;
@@ -19,13 +21,14 @@ public class InputFeedbaclAnimation : MonoBehaviour
 
     private void Update()
     {
-        if (Physics.Raycast(Camera.main.ScreenPointToRay(Input.mousePosition), out RaycastHit raycastHit))
+        if (!isAnimationPlaying && Physics.Raycast(Camera.main.ScreenPointToRay(Input.mousePosition), out RaycastHit raycastHit))
         {
             transform.position = raycastHit.point;
         }
 
         if (Input.GetKeyUp(KeyCode.Mouse0))
         {
+            isAnimationPlaying = true;
             scale = .3f;
             spriteRenderer.sprite = sprite;
         }
@@ -36,6 +39,7 @@ public class InputFeedbaclAnimation : MonoBehaviour
         }
         else
         {
+            isAnimationPlaying = false;
             spriteRenderer.sprite = null;
         }
     }
